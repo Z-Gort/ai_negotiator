@@ -31,8 +31,8 @@ export default function Chat() {
           CollectWise Payment Portal
         </h1>
         <p className="text-sm text-muted-foreground">
-          Let's work together to resolve your outstanding debt with a payment
-          plan that works for you
+          Let&apos;s work together to resolve your outstanding debt with a
+          payment plan that works for you
         </p>
       </div>
       {messages.map((message) => (
@@ -41,7 +41,7 @@ export default function Chat() {
             <div className="flex justify-end">
               <div className="rounded-lg px-3 py-2 border border-primary text-foreground max-w-[80%]">
                 <div className="text-sm whitespace-pre-wrap">
-                  {message.parts.map((part, i) =>
+                  {message.parts.map((part) =>
                     part.type === "text" ? part.text : null
                   )}
                 </div>
@@ -57,7 +57,14 @@ export default function Chat() {
                     } else if (part.type === "tool-createPaymentPlan") {
                       // Check if tool execution is complete and has results
                       if ("output" in part && part.output) {
-                        const result = part.output as any;
+                        const result = part.output as {
+                          summary: {
+                            totalDebtAmount: number;
+                            termPaymentAmount: number;
+                            termLength: number;
+                          };
+                          paymentUrl: string;
+                        };
                         return (
                           <div key={`${message.id}-${i}`} className="space-y-3">
                             <div className="font-medium text-green-600 dark:text-green-400">
